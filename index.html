@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legorella — LEGO Mosaic Art</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       TOKENS
+    ============================================================ */
+    :root {
+      --clr-bg:        #0c0c0c;
+      --clr-surface:   #141414;
+      --clr-surface2:  #1e1e1e;
+      --clr-red:       #c8000a;
+      --clr-red-light: #e8001070;
+      --clr-white:     #f2f2f2;
+      --clr-gray:      #a0a0a0;
+      --clr-gray2:     #3a3a3a;
+      --ff-display:    'Playfair Display', serif;
+      --ff-body:       'Inter', sans-serif;
+      --transition:    0.3s ease;
+    }
+
+    /* ============================================================
+       BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--clr-bg);
+      color: var(--clr-white);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--ff-display); }
+
+    a { color: var(--clr-red); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--clr-white); }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--clr-red);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .divider {
+      width: 56px;
+      height: 3px;
+      background: var(--clr-red);
+      margin: 1rem 0 1.5rem;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #mainNav {
+      background: rgba(12, 12, 12, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--clr-gray2);
+      transition: background var(--transition);
+    }
+
+    #mainNav .navbar-brand {
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--clr-white) !important;
+      letter-spacing: 0.03em;
+    }
+
+    #mainNav .navbar-brand span { color: var(--clr-red); }
+
+    #mainNav .nav-link {
+      color: var(--clr-gray) !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem !important;
+      transition: color var(--transition);
+    }
+
+    #mainNav .nav-link:hover,
+    #mainNav .nav-link.active { color: var(--clr-white) !important; }
+
+    #mainNav .nav-link::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--clr-red);
+      transition: width var(--transition);
+    }
+
+    #mainNav .nav-link:hover::after,
+    #mainNav .nav-link.active::after { width: 100%; }
+
+    .navbar-toggler { border-color: var(--clr-gray2); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28242,242,242,0.8%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(ellipse at 60% 50%, #1e0204 0%, #0c0c0c 65%);
+      overflow: hidden;
+    }
+
+    /* subtle brick-texture overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 7px, rgba(255,255,255,0.02) 7px, rgba(255,255,255,0.02) 8px),
+        repeating-linear-gradient(90deg, transparent, transparent 7px, rgba(255,255,255,0.02) 7px, rgba(255,255,255,0.02) 8px);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--clr-red);
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--clr-white);
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--clr-red);
+    }
+
+    .hero-sub {
+      color: var(--clr-gray);
+      font-size: 1.05rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .btn-red {
+      background: var(--clr-red);
+      color: var(--clr-white);
+      border: 2px solid var(--clr-red);
+      border-radius: 0;
+      padding: 0.75rem 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+    }
+
+    .btn-red:hover {
+      background: transparent;
+      color: var(--clr-red);
+    }
+
+    .btn-outline-light-custom {
+      background: transparent;
+      color: var(--clr-white);
+      border: 2px solid var(--clr-gray2);
+      border-radius: 0;
+      padding: 0.75rem 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+    }
+
+    .btn-outline-light-custom:hover {
+      border-color: var(--clr-white);
+      color: var(--clr-white);
+    }
+
+    /* hero scroll-cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--clr-gray);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--clr-gray), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    #gallery {
+      background: var(--clr-surface);
+      padding: 6rem 0;
+    }
+
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--clr-surface2);
+      border: 1px solid var(--clr-gray2);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.6s ease;
+      filter: grayscale(10%);
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.04);
+      filter: grayscale(0%);
+    }
+
+    .gallery-card-caption {
+      padding: 1.2rem 1.5rem;
+      background: var(--clr-surface2);
+      border-top: 2px solid var(--clr-red);
+    }
+
+    .gallery-card-caption h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+      color: var(--clr-white);
+    }
+
+    .gallery-card-caption p {
+      font-size: 0.82rem;
+      color: var(--clr-gray);
+      margin: 0;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about {
+      background: var(--clr-bg);
+      padding: 6rem 0;
+    }
+
+    .about-stat {
+      text-align: center;
+      padding: 2rem 1rem;
+      border: 1px solid var(--clr-gray2);
+      background: var(--clr-surface);
+    }
+
+    .about-stat .stat-num {
+      font-family: var(--ff-display);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--clr-red);
+      line-height: 1;
+    }
+
+    .about-stat .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clr-gray);
+      margin-top: 0.4rem;
+    }
+
+    /* ============================================================
+       REFERENCES
+    ============================================================ */
+    #references {
+      background: var(--clr-surface);
+      padding: 6rem 0;
+    }
+
+    .ref-card {
+      background: var(--clr-surface2);
+      border: 1px solid var(--clr-gray2);
+      padding: 1.8rem;
+      height: 100%;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .ref-card:hover {
+      border-color: var(--clr-red);
+      transform: translateY(-4px);
+    }
+
+    .ref-card .ref-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--clr-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .ref-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--clr-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .ref-card p {
+      font-size: 0.82rem;
+      color: var(--clr-gray);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .ref-card a.ref-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clr-red);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ref-card a.ref-link:hover { color: var(--clr-white); }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact {
+      background: var(--clr-bg);
+      padding: 6rem 0;
+    }
+
+    .contact-form-wrap {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-gray2);
+      padding: 3rem;
+    }
+
+    .form-control-custom {
+      background: var(--clr-surface2);
+      border: 1px solid var(--clr-gray2);
+      border-radius: 0;
+      color: var(--clr-white);
+      padding: 0.8rem 1rem;
+      font-family: var(--ff-body);
+      font-size: 0.9rem;
+      transition: border-color var(--transition);
+      width: 100%;
+    }
+
+    .form-control-custom::placeholder { color: var(--clr-gray); }
+    .form-control-custom:focus {
+      outline: none;
+      border-color: var(--clr-red);
+      background: var(--clr-surface2);
+      color: var(--clr-white);
+      box-shadow: 0 0 0 3px rgba(200, 0, 10, 0.15);
+    }
+
+    .form-label-custom {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clr-gray);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info-item .ci-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      background: var(--clr-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .contact-info-item .ci-text strong {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clr-gray);
+    }
+
+    .contact-info-item .ci-text span {
+      color: var(--clr-white);
+      font-size: 0.9rem;
+    }
+
+    /* ============================================================
+       FOOTER / SPONSORS
+    ============================================================ */
+    #sponsors {
+      background: var(--clr-surface2);
+      border-top: 1px solid var(--clr-gray2);
+      padding: 4rem 0 2rem;
+    }
+
+    .sponsor-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-gray2);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      transition: border-color var(--transition);
+    }
+
+    .sponsor-card:hover { border-color: var(--clr-red); }
+
+    .sponsor-card .sp-icon {
+      font-size: 2.4rem;
+      color: var(--clr-red);
+      margin-bottom: 0.75rem;
+    }
+
+    .sponsor-card h5 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--clr-white);
+      margin-bottom: 0.25rem;
+    }
+
+    .sponsor-card p {
+      font-size: 0.8rem;
+      color: var(--clr-gray);
+      margin: 0;
+    }
+
+    .footer-bottom {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--clr-gray2);
+      font-size: 0.78rem;
+      color: var(--clr-gray);
+      text-align: center;
+    }
+
+    .footer-bottom a { color: var(--clr-gray); }
+    .footer-bottom a:hover { color: var(--clr-red); }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #backToTop {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      background: var(--clr-red);
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 1000;
+    }
+
+    #backToTop.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #backToTop:hover { background: var(--clr-white); color: var(--clr-red); }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .text-red { color: var(--clr-red) !important; }
+    .text-gray { color: var(--clr-gray) !important; }
+    .bg-surface { background: var(--clr-surface) !important; }
+
+    /* reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 768px) {
+      .gallery-card img { height: 300px; }
+      .contact-form-wrap { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#hero">Lego<span>rella</span></a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#references">References</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sponsors">Sponsors</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="container">
+      <div class="row align-items-center min-vh-100 py-5">
+        <div class="col-lg-7 col-xl-6">
+          <p class="hero-kicker mb-3">Handcrafted LEGO Mosaic Art</p>
+          <h1 class="hero-title mb-4">
+            Bricks&nbsp;<br />
+            As<em>&nbsp;Art.</em>
+          </h1>
+          <p class="hero-sub mb-4">
+            Each piece is assembled stud by stud — thousands of LEGO bricks
+            transformed into large-format portrait art that commands any wall
+            and starts every conversation.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#gallery" class="btn-red">View Gallery</a>
+            <a href="#contact" class="btn-outline-light-custom">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       GALLERY
+  ============================================================ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-title">The Works</h2>
+        <div class="divider mx-auto"></div>
+        <p class="text-gray" style="max-width:560px;margin:0 auto;font-size:.9rem;line-height:1.7;">
+          Two flagship pieces — monochrome emotion punctuated by a flash of red.
+          Every brick placed with precision, every shadow earned.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Artwork 1 -->
+        <div class="col-md-6 reveal">
+          <div class="gallery-card">
+            <img src="https://github.com/user-attachments/assets/b07672e1-52f1-4398-8212-c8680265e666"
+                 alt="LEGO mosaic portrait — close-up on a wall, featuring dramatic black-and-white studded brickwork with signature red lips" />
+            <div class="gallery-card-caption">
+              <h3>Red Lips — Close Up</h3>
+              <p>Hand-assembled LEGO mosaic · ~16,000 bricks · 120 × 80 cm</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artwork 2 -->
+        <div class="col-md-6 reveal">
+          <div class="gallery-card">
+            <img src="https://github.com/user-attachments/assets/472f7e70-4c74-40a9-975b-ec2cb804475d"
+                 alt="LEGO mosaic portrait displayed in a gallery space alongside a Leonhart foosball table" />
+            <div class="gallery-card-caption">
+              <h3>Red Lips — Gallery View</h3>
+              <p>Installation shot · gallery space · paired with original Leonhart table</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6 reveal">
+          <p class="section-label">About the Artist</p>
+          <h2 class="section-title">One brick<br />at a time.</h2>
+          <div class="divider"></div>
+          <p class="text-gray" style="line-height:1.8;font-size:.93rem;">
+            Legorella turns everyday plastic bricks into high-impact wall art.
+            The process begins with a reference photograph, which is carefully
+            pixelated and colour-mapped to the LEGO Pantone palette. Bricks are
+            then sorted, placed row by row, and mounted on a rigid backing —
+            the result is a piece that reads as a photograph from across the room
+            and as pure pop-art up close.
+          </p>
+          <p class="text-gray mt-3" style="line-height:1.8;font-size:.93rem;">
+            The signature style: monochrome tones, deep shadows, and a single
+            burst of crimson red — letting the brickwork speak for itself while
+            the colour accent draws the eye exactly where it needs to go.
+          </p>
+        </div>
+
+        <div class="col-lg-6 reveal">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="stat-num">16,000+</div>
+                <div class="stat-label">Bricks per piece</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="stat-num">120cm</div>
+                <div class="stat-label">Typical width</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="stat-num">3+</div>
+                <div class="stat-label">Months to complete</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Handmade</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       REFERENCES
+  ============================================================ -->
+  <section id="references">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="section-label">Similar Art &amp; Inspiration</p>
+        <h2 class="section-title">Discover More</h2>
+        <div class="divider mx-auto"></div>
+        <p class="text-gray" style="max-width:560px;margin:0 auto;font-size:.9rem;line-height:1.7;">
+          LEGO mosaic art is a growing movement — here are some outstanding
+          creators and galleries that push the medium forward.
+        </p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="ref-card">
+            <div class="ref-icon"><i class="fa-solid fa-cubes"></i></div>
+            <h4>Nathan Sawaya — Art of the Brick</h4>
+            <p>
+              World-renowned LEGO fine-art sculptor and mosaic creator whose
+              touring exhibition has inspired countless artists worldwide.
+            </p>
+            <a class="ref-link" href="https://www.brickartist.com" target="_blank" rel="noopener noreferrer">
+              Visit <i class="fa-solid fa-arrow-right fa-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="ref-card">
+            <div class="ref-icon"><i class="fa-solid fa-palette"></i></div>
+            <h4>LEGO Art — Official Sets</h4>
+            <p>
+              LEGO's own Art series lets fans recreate iconic portraits in
+              mosaic form — a testament to the medium's mainstream appeal.
+            </p>
+            <a class="ref-link" href="https://www.lego.com/en-us/themes/art" target="_blank" rel="noopener noreferrer">
+              Explore <i class="fa-solid fa-arrow-right fa-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="ref-card">
+            <div class="ref-icon"><i class="fa-brands fa-flickr"></i></div>
+            <h4>Flickr — LEGO Mosaic Group</h4>
+            <p>
+              A vibrant community of mosaic artists sharing techniques, colour
+              maps, and finished pieces from around the globe.
+            </p>
+            <a class="ref-link" href="https://www.flickr.com/groups/legomosaic/" target="_blank" rel="noopener noreferrer">
+              Browse <i class="fa-solid fa-arrow-right fa-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="ref-card">
+            <div class="ref-icon"><i class="fa-solid fa-star"></i></div>
+            <h4>Bricklink Studio</h4>
+            <p>
+              The go-to design tool for mosaic artists — plan, visualise, and
+              source every brick before a single piece is placed.
+            </p>
+            <a class="ref-link" href="https://www.bricklink.com/v3/studio/download.page" target="_blank" rel="noopener noreferrer">
+              Download <i class="fa-solid fa-arrow-right fa-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="ref-card">
+            <div class="ref-icon"><i class="fa-brands fa-instagram"></i></div>
+            <h4>Instagram — #LEGOMosaic</h4>
+            <p>
+              Thousands of artists showcase work-in-progress shots, colour
+              swatches, and wall installations under this tag.
+            </p>
+            <a class="ref-link" href="https://www.instagram.com/explore/tags/legomosaic/" target="_blank" rel="noopener noreferrer">
+              Follow <i class="fa-solid fa-arrow-right fa-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="ref-card">
+            <div class="ref-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <h4>Galerie Kunsthalter</h4>
+            <p>
+              European gallery that regularly features contemporary pixel and
+              brick-art alongside traditional large-format photography.
+            </p>
+            <a class="ref-link" href="https://www.artsy.net/gene/lego" target="_blank" rel="noopener noreferrer">
+              Discover <i class="fa-solid fa-arrow-right fa-xs"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Commission a Piece</h2>
+        <div class="divider mx-auto"></div>
+        <p class="text-gray" style="max-width:520px;margin:0 auto;font-size:.9rem;line-height:1.7;">
+          Interested in a custom LEGO mosaic for your home, office, or event?
+          Send a message and we'll get back to you within 48 hours.
+        </p>
+      </div>
+
+      <div class="row g-5 align-items-start">
+
+        <div class="col-lg-5 reveal">
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="ci-text">
+              <strong>Email</strong>
+              <span>hello@legorella.ch</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="ci-text">
+              <strong>Location</strong>
+              <span>Switzerland</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fa-brands fa-instagram"></i></div>
+            <div class="ci-text">
+              <strong>Instagram</strong>
+              <span>@legorella</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="ci-text">
+              <strong>Commission Lead Time</strong>
+              <span>~3 months for a full piece</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 reveal">
+          <div class="contact-form-wrap">
+            <form id="contactForm" novalidate>
+              <div class="row g-4">
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="inputName">Your Name</label>
+                  <input class="form-control-custom" type="text" id="inputName"
+                         name="name" placeholder="Jane Doe" required />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom" for="inputEmail">Email Address</label>
+                  <input class="form-control-custom" type="email" id="inputEmail"
+                         name="email" placeholder="jane@example.com" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label-custom" for="inputSubject">Subject</label>
+                  <input class="form-control-custom" type="text" id="inputSubject"
+                         name="subject" placeholder="Custom commission enquiry" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label-custom" for="inputMessage">Message</label>
+                  <textarea class="form-control-custom" id="inputMessage"
+                            name="message" rows="5"
+                            placeholder="Tell us about your idea — preferred size, subject, location…" required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-red w-100">
+                    <i class="fa-solid fa-paper-plane me-2"></i>Send Message
+                  </button>
+                  <div id="formFeedback" class="mt-3" style="font-size:.85rem;"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SPONSORS / FOOTER
+  ============================================================ -->
+  <footer id="sponsors">
+    <div class="container">
+
+      <div class="text-center mb-5 reveal">
+        <p class="section-label">Made Possible By</p>
+        <h2 class="section-title">Our Sponsors</h2>
+        <div class="divider mx-auto"></div>
+      </div>
+
+      <div class="row g-4 justify-content-center mb-5">
+        <div class="col-sm-10 col-md-5 col-lg-4 reveal">
+          <div class="sponsor-card">
+            <div class="sp-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+            <h5>El Gamperlino</h5>
+            <p>Proud supporter of LEGO mosaic art &amp; fine craftsmanship</p>
+          </div>
+        </div>
+        <div class="col-sm-10 col-md-5 col-lg-4 reveal">
+          <div class="sponsor-card">
+            <div class="sp-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h5>The Tobynator</h5>
+            <p>Fuelling creativity, one brick at a time</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="mb-1">
+          &copy; <span id="year"></span> Legorella.ch — All rights reserved.
+        </p>
+        <p>
+          <a href="#hero">Back to top</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:hello@legorella.ch">hello@legorella.ch</a>
+          &nbsp;·&nbsp; Switzerland
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ---- Year ---- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---- Active nav link on scroll ---- */
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('#mainNav .nav-link');
+
+    function updateActiveLink() {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    /* ---- Scroll-reveal ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    function handleReveal() {
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    /* ---- Back to Top ---- */
+    const btt = document.getElementById('backToTop');
+
+    function handleScroll() {
+      updateActiveLink();
+      handleReveal();
+      btt.classList.toggle('visible', window.scrollY > 500);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleReveal(); // run on load
+
+    btt.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ---- Close mobile menu on link click ---- */
+    document.querySelectorAll('#navMenu .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const collapse = bootstrap.Collapse.getOrCreateInstance(document.getElementById('navMenu'));
+        collapse.hide();
+      });
+    });
+
+    /* ---- Contact form (client-side demo) ---- */
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fb = document.getElementById('formFeedback');
+      const name = document.getElementById('inputName').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      const message = document.getElementById('inputMessage').value.trim();
+
+      if (!name || !email || !message) {
+        fb.innerHTML = '<span style="color:var(--clr-red)"><i class="fa-solid fa-circle-exclamation me-1"></i>Please fill in all required fields.</span>';
+        return;
+      }
+
+      fb.innerHTML = '<span style="color:#4caf50"><i class="fa-solid fa-circle-check me-1"></i>Thank you! Your message has been received.</span>';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
